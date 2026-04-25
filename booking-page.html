@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Consultation — Freelancing with [Your Name]</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --gold: #c9922a;
+    --gold-light: #f5e6c8;
+    --cream: #faf7f2;
+    --cream-dark: #f0ead8;
+    --muted: #7a6e5f;
+    --border: #e2d9c8;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--gold); font-style: italic; }
+  .nav-badge {
+    background: var(--gold);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 140px 40px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.12;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+  .stat { text-align: left; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--white);
+    padding: 16px 32px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .hero-cta:hover {
+    background: var(--gold);
+    transform: translateY(-1px);
+  }
+  .hero-cta svg { transition: transform 0.2s; }
+  .hero-cta:hover svg { transform: translateX(3px); }
+
+  /* CARD (right column) */
+  .booking-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(26,18,8,0.08);
+  }
+  .card-header {
+    background: var(--ink);
+    padding: 28px 32px;
+  }
+  .card-header-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .card-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: var(--white);
+    font-weight: 700;
+  }
+  .card-price span {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    font-family: 'DM Sans', sans-serif;
+    margin-left: 4px;
+  }
+  .card-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 6px;
+  }
+
+  .card-body { padding: 28px 32px; }
+  .card-includes {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .include-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+  .include-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .check {
+    width: 18px; height: 18px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .check svg { width: 10px; height: 10px; }
+
+  .book-btn {
+    display: block;
+    width: 100%;
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .book-btn:hover { background: #b07e20; transform: translateY(-1px); }
+
+  .card-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  /* DIVIDER */
+  .divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* WHAT TO EXPECT */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    color: var(--ink);
+    margin-bottom: 48px;
+    line-height: 1.2;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .step {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: var(--cream-dark);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .step-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .step-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* FOR WHO */
+  .for-who-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .tag {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  /* INTAKE FORM */
+  .form-section {
+    background: var(--ink);
+    padding: 80px 40px;
+  }
+  .form-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .form-section .section-label { color: var(--gold); }
+  .form-section .section-title { color: var(--white); }
+  .form-section .section-title { margin-bottom: 32px; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  input, select, textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 13px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.25); }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+  select option { background: var(--ink); color: var(--white); }
+  textarea { resize: vertical; min-height: 100px; }
+
+  .submit-btn {
+    display: block;
+    width: 100%;
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .submit-btn:hover { background: #b07e20; transform: translateY(-1px); }
+
+  .payment-note {
+    margin-top: 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    line-height: 1.6;
+  }
+  .payment-note strong { color: rgba(255,255,255,0.7); }
+
+  /* FOOTER */
+  footer {
+    padding: 40px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * { animation: fadeUp 0.6s ease both; }
+  .hero-left > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.12s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.2s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.28s; }
+  .hero-left > *:nth-child(5) { animation-delay: 0.36s; }
+  .booking-card { animation: fadeUp 0.7s 0.2s ease both; }
+
+  /* MOBILE */
+  @media (max-width: 720px) {
+    nav { padding: 16px 20px; }
+    .hero { grid-template-columns: 1fr; padding: 120px 20px 60px; gap: 40px; }
+    .steps { grid-template-columns: 1fr; }
+    .for-who-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .section { padding: 60px 20px; }
+    .form-section { padding: 60px 20px; }
+    footer { padding: 32px 20px; }
+    .hero-stats { flex-wrap: wrap; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">[Your Name] <span>Consults</span></div>
+  <a href="#book" class="nav-badge">Book · 5,000 PKR</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">1-on-1 Freelancing Consultation</p>
+    <h1 class="hero-title">Start freelancing <em>the right way</em> — with someone who already did it.</h1>
+    <p class="hero-subtitle">In 60 minutes, you'll have a clear niche, a polished LinkedIn strategy, and an action plan you can execute starting today. No fluff — just what actually works.</p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">68K+</div>
+        <div class="stat-label">LinkedIn followers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$30K+</div>
+        <div class="stat-label">Earned on Upwork</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">18K+</div>
+        <div class="stat-label">Instagram followers</div>
+      </div>
+    </div>
+
+    <a href="#book" class="hero-cta">
+      Book your session
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
+  <!-- BOOKING CARD -->
+  <div class="booking-card">
+    <div class="card-header">
+      <div class="card-header-label">One session · One transformation</div>
+      <div class="card-price">5,000 PKR <span>/ session</span></div>
+      <div class="card-tagline">60-minute live call via Google Meet or Zoom</div>
+    </div>
+    <div class="card-body">
+      <div class="card-includes">What's included</div>
+      <ul class="include-list">
+        <li>
+          <span class="check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#c9922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          LinkedIn profile audit & niche positioning
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#c9922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Personalised content strategy for your audience
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#c9922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Upwork / proposal writing tips that get responses
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#c9922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          PDF action plan sent within 24 hours
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#c9922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Freelancing resource kit + tool recommendations
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#c9922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Follow-up email with your personalised next steps
+        </li>
+      </ul>
+      <a href="#book" class="book-btn">Reserve your slot →</a>
+      <p class="card-note">Slots are limited. Payment confirms your booking.<br>Easypaisa / Bank transfer details shared on confirmation.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHAT TO EXPECT -->
+<section class="section">
+  <p class="section-label">How it works</p>
+  <h2 class="section-title">Three steps to your first client</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Fill the intake form</div>
+      <div class="step-desc">Tell me where you are right now — your skills, goals, and what's blocking you. This helps me prepare so we don't waste a minute of your time.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">We meet for 60 minutes</div>
+      <div class="step-desc">A focused, no-fluff call over Google Meet or Zoom. We cover your niche, your LinkedIn profile, your content, and exactly what to do this week.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">You receive your plan</div>
+      <div class="step-desc">Within 24 hours you get a personalised PDF action plan, a resource kit, and a follow-up email so you can start executing immediately.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOR WHO -->
+<section class="section">
+  <p class="section-label">Is this for you?</p>
+  <h2 class="section-title">This session is built for people who are…</h2>
+  <div class="for-who-grid">
+    <div class="tag"><span class="tag-dot"></span>Starting freelancing from scratch and don't know where to begin</div>
+    <div class="tag"><span class="tag-dot"></span>Struggling to get clients despite being on Upwork or LinkedIn</div>
+    <div class="tag"><span class="tag-dot"></span>Creating content but getting zero traction or engagement</div>
+    <div class="tag"><span class="tag-dot"></span>Confused about their niche and who they should target</div>
+    <div class="tag"><span class="tag-dot"></span>Getting low-paying projects and want to charge more</div>
+    <div class="tag"><span class="tag-dot"></span>Ready to invest in the right guidance to move faster</div>
+  </div>
+</section>
+
+<!-- INTAKE FORM -->
+<div class="form-section" id="book">
+  <div class="form-inner">
+    <p class="section-label">Book your session</p>
+    <h2 class="section-title">Let's get started</h2>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="name">Full name</label>
+        <input type="text" id="name" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label for="whatsapp">WhatsApp number</label>
+        <input type="tel" id="whatsapp" placeholder="+92 3xx xxxxxxx">
+      </div>
+      <div class="form-group full">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@email.com">
+      </div>
+      <div class="form-group full">
+        <label for="skill">Your primary skill / service</label>
+        <input type="text" id="skill" placeholder="e.g. Graphic Design, Copywriting, Video Editing">
+      </div>
+      <div class="form-group full">
+        <label for="stage">Where are you right now?</label>
+        <select id="stage">
+          <option value="" disabled selected>Select your current stage</option>
+          <option>Haven't started yet — I want to plan properly</option>
+          <option>Just created profiles but no clients yet</option>
+          <option>Getting occasional work but want more & better clients</option>
+          <option>Working but stuck — need to scale or reposition</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label for="goal">What's your #1 goal from this session?</label>
+        <textarea id="goal" placeholder="e.g. I want to know how to position myself on LinkedIn and what content to post to attract my first client within 30 days."></textarea>
+      </div>
+    </div>
+
+    <button class="submit-btn">Submit & confirm booking →</button>
+    <p class="payment-note">
+      After submitting, you'll receive payment details on WhatsApp.<br>
+      <strong>Payment: Easypaisa / Bank Transfer · 5,000 PKR</strong><br>
+      Your slot is confirmed once payment is received.
+    </p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 [Your Name]. Built for freelancers in Pakistan and beyond.</p>
+  <p style="margin-top:8px;">Questions? DM on <a href="#" style="color:var(--gold);text-decoration:none;">LinkedIn</a> or <a href="#" style="color:var(--gold);text-decoration:none;">Instagram</a></p>
+</footer>
+
+</body>
+</html>
